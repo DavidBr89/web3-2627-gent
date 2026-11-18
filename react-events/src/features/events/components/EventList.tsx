@@ -1,25 +1,21 @@
-import React, { useEffect, useState } from "react";
-import Axios from "axios";
+import { useEvents } from "../hooks/useEvents";
 import EventCard from "./EventCard";
-import type { TMEvent, TMResponse } from "../types";
 
 const EventList = () => {
-  const [events, setEvents] = useState<TMEvent[]>([]);
+  const { data, isLoading, isError, dataUpdatedAt } = useEvents();
 
-  const fetchEvents = async () => {
-    const response = await Axios.get<TMResponse>(
-      `https://app.ticketmaster.com/discovery/v2/events?apikey=${import.meta.env.VITE_TMAPI_KEY}`,
-    );
-    setEvents(response.data._embedded.events);
-  };
+  if (isLoading) {
+    return <p>Laden...</p>;
+  }
 
-  useEffect(() => {
-    fetchEvents();
-  }, []);
+  if (isError) {
+    return <p>Er is iets fout gegaan!</p>;
+  }
 
   return (
     <div>
-      {events.map((e) => (
+      <p>{new Date(dataUpdatedAt).toLocaleTimeString()}</p>
+      {data?._embedded.events.map((e) => (
         <EventCard key={e.id} event={e} />
       ))}
     </div>

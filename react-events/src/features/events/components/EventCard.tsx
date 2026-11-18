@@ -1,5 +1,6 @@
 import React from "react";
 import type { TMEvent } from "../types";
+import { Link } from "react-router";
 
 interface EventCardProps {
   event: TMEvent;
@@ -7,10 +8,10 @@ interface EventCardProps {
 
 const EventCard = ({ event }: EventCardProps) => {
   return (
-    <div>
+    <Link to={`/events/${event.id}`}>
       <h1>{event.name}</h1>
       <p>{event.description}</p>
-    </div>
+    </Link>
   );
 };
 
