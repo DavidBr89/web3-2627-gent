@@ -13,8 +13,8 @@ const EventList = () => {
   }
 
   return (
-    <div>
-      <p>{new Date(dataUpdatedAt).toLocaleTimeString()}</p>
+    <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 gap-4 m-4">
+      {/* <p>{new Date(dataUpdatedAt).toLocaleTimeString()}</p> */}
       {data?._embedded.events.map((e) => (
         <EventCard key={e.id} event={e} />
       ))}
