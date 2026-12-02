@@ -3,29 +3,43 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import App from "../App";
 import EventList from "../features/events/components/EventList";
 import EventsDetailPage from "../features/pages/EventsDetailPage";
+import FavoritesProvider from "../features/favorites/context/FavoritesProvider";
+import FavoritesPage from "../features/favorites/pages/FavoritesPage";
+import RootLayout from "./layouts/RootLayout";
 
 const queryClient = new QueryClient({});
 
 const browserRouter = createBrowserRouter([
   {
-    path: "/",
-    element: <App />,
-  },
-  {
-    path: "/events",
-    element: <EventList />,
-  },
-  {
-    path: "/events/:eventId",
-    element: <EventsDetailPage />,
+    element: <RootLayout />,
+    children: [
+      {
+        path: "/",
+        element: <App />,
+      },
+      {
+        path: "/events",
+        element: <EventList />,
+      },
+      {
+        path: "/events/:eventId",
+        element: <EventsDetailPage />,
+      },
+      {
+        path: "/favorites",
+        element: <FavoritesPage />,
+      },
+    ],
   },
 ]);
 
 const Providers = () => {
   return (
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={browserRouter} />
-    </QueryClientProvider>
+    <FavoritesProvider>
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={browserRouter} />
+      </QueryClientProvider>
+    </FavoritesProvider>
   );
 };
 
