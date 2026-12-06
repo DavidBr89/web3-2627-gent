@@ -6,6 +6,7 @@ import EventsDetailPage from "../features/pages/EventsDetailPage";
 import FavoritesProvider from "../features/favorites/context/FavoritesProvider";
 import FavoritesPage from "../features/favorites/pages/FavoritesPage";
 import RootLayout from "./layouts/RootLayout";
+import CreateEventsPage from "../features/pages/CreateEventsPage";
 
 const queryClient = new QueryClient({});
 
@@ -19,12 +20,22 @@ const browserRouter = createBrowserRouter([
       },
       {
         path: "/events",
-        element: <EventList />,
+        children: [
+          {
+            index: true,
+            element: <EventList />,
+          },
+          {
+            path: "create",
+            element: <CreateEventsPage />,
+          },
+          {
+            path: ":eventId",
+            element: <EventsDetailPage />,
+          },
+        ],
       },
-      {
-        path: "/events/:eventId",
-        element: <EventsDetailPage />,
-      },
+
       {
         path: "/favorites",
         element: <FavoritesPage />,
