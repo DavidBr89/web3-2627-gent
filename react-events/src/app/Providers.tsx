@@ -9,6 +9,7 @@ import RootLayout from "./layouts/RootLayout";
 import CreateEventsPage from "../features/pages/CreateEventsPage";
 import LoginPage from "../features/auth/pages/LoginPage";
 import RegisterPage from "../features/auth/pages/RegisterPage";
+import ProtectedRoute from "../shared/components/ProtectedRoute";
 
 const queryClient = new QueryClient({});
 
@@ -25,11 +26,19 @@ const browserRouter = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <EventList />,
+            element: (
+              <ProtectedRoute>
+                <EventList />
+              </ProtectedRoute>
+            ),
           },
           {
             path: "create",
-            element: <CreateEventsPage />,
+            element: (
+              <ProtectedRoute>
+                <CreateEventsPage />
+              </ProtectedRoute>
+            ),
           },
           {
             path: ":eventId",

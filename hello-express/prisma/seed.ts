@@ -62,15 +62,12 @@ try {
       const existing = await tx.event.findFirst({ where: { title } });
       if (existing) continue;
 
-      const startsAt = new Date(firstStart);
-      startsAt.setUTCDate(startsAt.getUTCDate() + index + 1);
       const soldOut = index === 0;
       const capacity = soldOut ? 1 : 25;
 
       await tx.event.create({
         data: {
           title,
-          startsAt,
           capacity,
           availableSeats: soldOut ? 0 : capacity,
           registrations: soldOut ? { create: { userId: user.id } } : undefined,
